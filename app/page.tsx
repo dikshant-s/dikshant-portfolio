@@ -59,6 +59,16 @@ export default async function Home() {
             />{' '}
             Backend Engineer · Hyderabad, India
           </div>
+                    <p
+            style={{
+              fontSize: 'clamp(22px, 3vw, 32px)',
+              fontWeight: 700,
+              letterSpacing: '-.02em',
+              margin: '18px 0 8px',
+            }}
+          >
+            Hi, I’m <span className="accent">{site.name}</span>
+          </p>
           <h1>
             Building secure
             <br />
@@ -195,10 +205,14 @@ export default async function Home() {
               <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
-          <h3 style={{ fontSize: 26, fontWeight: 750, margin: '60px 0 20px' }}>
-            Other projects
-          </h3>
-          <ProjectFilter projects={other} />
+                    {other.length > 0 && (
+            <>
+              <h3 style={{ fontSize: 26, fontWeight: 750, margin: '60px 0 20px' }}>
+                Other projects
+              </h3>
+              <ProjectFilter projects={other} />
+            </>
+          )}
         </div>
       </section>
 
